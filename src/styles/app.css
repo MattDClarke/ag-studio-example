@@ -1,0 +1,452 @@
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* ─── Theme variables ────────────────────────────────────────────────────── */
+
+:root {
+  --sidebar-width: 240px;
+  --header-height: 56px;
+  --bg: #ffffff;
+  --bg-sidebar: #f8f9fa;
+  --bg-hover: #e9ecef;
+  --bg-active: #dee2e6;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --border: #e0e0e0;
+  --accent: #0e4491;
+  --accent-hover: #1050a9;
+  --accent-fg: #ffffff;
+}
+
+[data-theme='dark'] {
+  --bg: #1e1e2e;
+  --bg-sidebar: #181825;
+  --bg-hover: #313244;
+  --bg-active: #585b70;
+  --text: #cdd6f4;
+  --text-muted: #a6adc8;
+  --border: #45475a;
+  --accent: #89b4fa;
+  --accent-hover: #b4befe;
+  --accent-fg: #11111b;
+  color-scheme: dark;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.app-content > div {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 15px;
+  height: var(--header-height);
+  text-decoration: none;
+  color: inherit;
+}
+
+.sidebar-image {
+  width: 28px;
+  height: 28px;
+}
+
+.sidebar-logo-text {
+  color: var(--text);
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.sidebar-section-label {
+  padding: 8px 16px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  border: none;
+  border-radius: 6px;
+  margin: 1px 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: calc(100% - 16px);
+}
+
+.sidebar-link:hover {
+  background: var(--bg-hover);
+}
+
+.sidebar-link.active {
+  background: var(--bg-active);
+  font-weight: 600;
+}
+
+.sidebar-link-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sidebar-link-dot[data-active='true'] {
+  background: var(--accent);
+}
+
+.sidebar-link-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-delete-btn {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sidebar-link:hover .sidebar-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-delete-btn:hover {
+  background: var(--bg-hover);
+  color: #e55;
+}
+
+.sidebar-create-btn {
+  margin: 8px 12px 12px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sidebar-create-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.sidebar-powered {
+  padding: 10px 16px 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sidebar-powered a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sidebar-powered a:hover {
+  color: var(--accent);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.app-header {
+  height: var(--header-height);
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.app-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mode-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mode-toggle-btn {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mode-toggle-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.mode-toggle-btn:not(.active):hover {
+  background: var(--bg-hover);
+}
+
+.dark-toggle {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.dark-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.docs-link {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.docs-link:hover {
+  background: var(--bg-hover);
+}
+
+/* ─── Create dialog ──────────────────────────────────────────────────────── */
+
+.create-dialog {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 360px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.create-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.create-dialog-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.create-dialog-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.create-dialog-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.create-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.create-dialog-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+}
+
+.create-dialog-btn.cancel {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.create-dialog-btn.cancel:hover {
+  background: var(--bg-hover);
+}
+
+.create-dialog-btn.submit {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.create-dialog-btn.submit:hover {
+  background: var(--accent-hover);
+}
+
+/* ─── Error / not-found ──────────────────────────────────────────────────── */
+
+.error-boundary {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 200px;
+}
+
+.error-boundary-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.error-boundary-actions button,
+.error-boundary-actions a {
+  padding: 4px 8px;
+  background: #4b5563;
+  border-radius: 2px;
+  color: white;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.not-found {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.not-found p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.not-found button {
+  background: #10b981;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.not-found a {
+  background: #0891b2;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 14px;
+  text-decoration: none;
+}
